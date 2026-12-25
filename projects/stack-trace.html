@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Stack Trace</title>
+  <meta name="description" content="An 18 KB Java game where you dodge exceptions inside a try block. Winner of a Together Java size challenge.">
+  <link rel="canonical" href="https://braniik.me/projects/stack-trace.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://braniik.me/projects/stack-trace.html">
+  <meta property="og:title" content="Stack Trace, a bullet hell in one Java class">
+  <meta property="og:description" content="An 18 KB Java game where you dodge exceptions inside a try block. Winner of a Together Java size challenge.">
+  <meta property="og:image" content="https://braniik.me/assets/stack-trace/dodging.webp">
+  <link rel="preload" href="/assets/fonts/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/about.html">About</a>
+      <a href="https://github.com/braniik">GitHub</a>
+    </nav>
+    <button id="theme" type="button">Theme: auto</button>
+  </header>
+
+  <main id="content">
+    <section>
+      <h1>Stack Trace</h1>
+      <p class="lede">A bullet hell where you play as Duke, the Java mascot, stuck in a <code>try</code> block and dodging exceptions. The whole game is one Java class of 18 KB.</p>
+      <p>I made it for Duke's 8-Bit Adventure, a size challenge by the Together Java community. It won the main category at 9.82 KB, with second place at almost twice the size. The source is on <a href="https://github.com/braniik/stack-trace">GitHub</a>.</p>
+      <nav class="contents" aria-label="On this page">
+        <a href="#how-it-plays">How it plays</a>
+        <a href="#size">Fitting into 18 KB</a>
+        <a href="#run-it">Run it</a>
+      </nav>
+      <div class="shots">
+        <img src="/assets/stack-trace/dodging.webp" width="1200" height="1040" alt="Duke dodging walls of curly braces inside a box labeled try, with a StackOverflowError about to appear above him.">
+      </div>
+    </section>
+
+    <section id="how-it-plays">
+      <h2>How it plays</h2>
+      <p>Everything in the game means roughly what it means in Java.</p>
+      <dl>
+        <dt>White bullets are exceptions</dt>
+        <dd>You can survive those. Each hit uses up one <code>catch</code>, which is your health.</dd>
+        <dt>Red bullets are errors</dt>
+        <dd>You don't catch an <code>Error</code>. One hit ends the run.</dd>
+        <dt><code>finally</code> is a shield</dt>
+        <dd>It saves you from the one hit that would have ended the run, even a red one.</dd>
+        <dt>Close calls charge your abilities</dt>
+        <dd><code>Thread.sleep()</code> slows the bullets down and <code>System.gc()</code> clears them all.</dd>
+        <dt>The goal is to build successfully</dt>
+        <dd>Every tenth level you can attempt a build, a short and much harder stretch. Survive it, reach the checkmark, and you win.</dd>
+      </dl>
+      <p>When you lose, you get what every Java developer gets, a stack trace.</p>
+      <div class="shots">
+        <img src="/assets/stack-trace/crash.webp" width="1200" height="1040" alt="Game over screen that looks like a Java stack trace: an IllegalStateException escaped the try block.">
+      </div>
+    </section>
+
+    <section id="size">
+      <h2>Fitting into 18&nbsp;KB</h2>
+      <p>The compiled class is exactly 18,067 bytes. Compressed into a jar, it shrinks to about 10 KB, which is close to the 9.82 KB the judges measured. There are no image or sound files. Duke is a grid of characters in the code drawn as pixels and everything else is text and simple shapes.</p>
+      <p>It's one class because every extra class adds overhead. That's also why the game window listens to its own keyboard and timer instead of using separate listeners. There's no sound because it wasn't worth the extra code and was worried about the size increase.</p>
+    </section>
+
+    <section id="run-it">
+      <h2>Run it</h2>
+      <p>You need JDK 25.</p>
+      <pre><code>git clone https://github.com/braniik/stack-trace.git
+cd stack-trace
+./gradlew run</code></pre>
+      <p>Move with WASD. Q is <code>Thread.sleep()</code>, E is <code>System.gc()</code>, B attempts a build and Esc quits.</p>
+    </section>
+
+    <section id="see-also">
+      <h2>See also</h2>
+      <ul>
+        <li><a href="/projects/">All projects</a></li>
+        <li><a href="/projects/slate.html">Slate</a></li>
+        <li><a href="/about.html">About me</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="/privacy.html">Privacy</a>
+    <a href="https://github.com/braniik/braniik.github.io">Source of this site</a>
+  </footer>
+</body>
+</html>

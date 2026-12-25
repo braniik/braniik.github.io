@@ -156,7 +156,13 @@ section + section {
   gap: 1.5rem;
 }
 
-.shots img { flex: 0 1 15rem; min-width: 0; border-radius: 13% / 6%; }
+.shots img { min-width: 0; }
+.phones img { flex: 0 1 15rem; border-radius: 13% / 6%; }
+
+pre {
+  margin: 0;
+  overflow-x: auto;
+}
 
 @media (min-width: 48rem) {
   section { grid-template-columns: var(--side) minmax(0, 1fr); }
