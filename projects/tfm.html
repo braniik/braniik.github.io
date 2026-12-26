@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>tfm (terminal file manager)</title>
+  <meta name="description" content="A keyboard-only file manager for the Linux terminal, written in C++. Vim-like keys, a preview pane and a TOML config.">
+  <link rel="canonical" href="https://braniik.me/projects/tfm.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://braniik.me/projects/tfm.html">
+  <meta property="og:title" content="tfm, a terminal file manager">
+  <meta property="og:description" content="A keyboard-only file manager for the Linux terminal, written in C++. Vim-like keys, a preview pane and a TOML config.">
+  <meta property="og:image" content="https://braniik.me/assets/tfm/hyprland.webp">
+  <link rel="preload" href="/assets/fonts/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/about.html">About</a>
+      <a href="https://github.com/braniik">GitHub</a>
+    </nav>
+    <button id="theme" type="button">Theme: auto</button>
+  </header>
+
+  <main id="content">
+    <section>
+      <h1>tfm</h1>
+      <p class="lede">A file manager for the Linux terminal that you use without touching the mouse. It's written in C++ with <a href="https://github.com/ArthurSonzogni/FTXUI">FTXUI</a>.</p>
+      <p>I made it because <code>cd</code>, <code>ls</code>, <code>mv</code> and <code>cp</code> felt tedious, and I wanted something faster than Dolphin without leaving the terminal. Then I got fast at those commands and stopped needing it. tfm works, but <a href="#status">I don't use it anymore</a>.</p>
+      <p>If you want something more mature, look at <a href="https://github.com/sxyazi/yazi">yazi</a>, <a href="https://github.com/ranger/ranger">ranger</a>, <a href="https://github.com/gokcehan/lf">lf</a> or <a href="https://github.com/jarun/nnn">nnn</a>. I didn't know tools like these existed until tfm already had a few working versions, and by then I wanted to finish it anyway.</p>
+      <nav class="contents" aria-label="On this page">
+        <a href="#features">Features</a>
+        <a href="#theming">Theming</a>
+        <a href="#install">Install</a>
+        <a href="#status">Status</a>
+      </nav>
+      <div class="shots">
+        <img src="/assets/tfm/hyprland.webp" width="1432" height="599" alt="tfm in black and white: a list of files with permissions and sizes on the left, and a preview of the selected folder on the right.">
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Features</h2>
+      <dl>
+        <dt>Vim-like keys</dt>
+        <dd>Move with <code>h</code>, <code>j</code>, <code>k</code> and <code>l</code>. Yank, cut, paste, rename and delete are one key each.</dd>
+        <dt>Preview pane</dt>
+        <dd>Half of the window shows what's selected: text, folders, audio tags, image sizes, or a hex dump for everything else.</dd>
+        <dt>Filter as you type</dt>
+        <dd>Press <code>/</code> to narrow down the current folder.</dd>
+        <dt>Bookmarks</dt>
+        <dd><code>m</code> and a letter saves a folder, <code>;</code> and the same letter jumps back to it.</dd>
+        <dt>Archives</dt>
+        <dd>Compress and extract without remembering a single <code>tar</code> flag.</dd>
+        <dt>Git status</dt>
+        <dd>Changed files in a repo get a small letter next to their name.</dd>
+        <dt>It takes you there</dt>
+        <dd>With a small shell function, quitting tfm leaves your terminal in the folder you were browsing.</dd>
+      </dl>
+      <p>Every key is listed in the <a href="https://github.com/braniik/tfm#keys">README</a>.</p>
+    </section>
+
+    <section id="theming">
+      <h2>Theming</h2>
+      <p>Keys and colors can be changed in <code>~/.config/tfm/config.toml</code>:</p>
+      <pre><code>[keys]
+Delete = ["D"]
+
+[theme]
+dir         = "#5fd7ff"
+selected_bg = "#005faf"</code></pre>
+      <p>The black and white one above is my old Hyprland setup, and this is the same program on KDE Plasma:</p>
+      <div class="shots">
+        <img src="/assets/tfm/red-theme.webp" width="1432" height="599" alt="The same file list in orange and red on a see-through terminal, with a dark red wallpaper behind it.">
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Install</h2>
+      <p>On Arch Linux, it's in the <a href="https://aur.archlinux.org/packages/tfm-git">AUR</a>:</p>
+      <pre><code>yay -S tfm-git</code></pre>
+      <p>On other distros you can <a href="https://github.com/braniik/tfm#build">build it from source</a>, but I've only tested it on Arch. The icons need a Nerd Font.</p>
+    </section>
+
+    <section id="status">
+      <h2>Status</h2>
+      <p>I've stopped developing tfm because I no longer need it myself. If you use it and something is broken or missing, open an <a href="https://github.com/braniik/tfm/issues">issue</a> or send a pull request, and I'll gladly pick it up again. It's MIT-licensed.</p>
+    </section>
+
+    <section id="see-also">
+      <h2>See also</h2>
+      <ul>
+        <li><a href="/projects/">All projects</a></li>
+        <li><a href="/projects/stack-trace.html">Stack Trace</a></li>
+        <li><a href="/about.html">About me</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="/privacy.html">Privacy</a>
+    <a href="https://github.com/braniik/braniik.github.io">Source of this site</a>
+  </footer>
+</body>
+</html>
