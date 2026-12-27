@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>worldgen</title>
+  <meta name="description" content="A tile world generator written from scratch in C11. One seed generates a whole world and you can tune it live from the keyboard.">
+  <link rel="canonical" href="https://braniik.me/projects/worldgen.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://braniik.me/projects/worldgen.html">
+  <meta property="og:title" content="worldgen, a tile world generator in C">
+  <meta property="og:description" content="A tile world generator written from scratch in C11. One seed generates a whole world and you can tune it live from the keyboard.">
+  <meta property="og:image" content="https://braniik.me/assets/worldgen/deadbeef.webp">
+  <link rel="preload" href="/assets/fonts/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/about.html">About</a>
+      <a href="https://github.com/braniik">GitHub</a>
+    </nav>
+    <button id="theme" type="button">Theme: auto</button>
+  </header>
+
+  <main id="content">
+    <section>
+      <h1>worldgen</h1>
+      <p class="lede">A tile world generator written from scratch in C11. It generates a whole map from a single 32-bit seed.</p>
+      <p>I wanted to understand how procedural worlds actually get made, so I'm building one. It's a small library, plus a viewer where you change the settings and watch the world change with it. The source is on <a href="https://github.com/braniik/worldgen">GitHub</a>.</p>
+      <nav class="contents" aria-label="On this page">
+        <a href="#how-it-works">How it works</a>
+        <a href="#tuning">Tuning</a>
+        <a href="#text">Worlds as text</a>
+        <a href="#run-it">Run it</a>
+        <a href="#status">Status</a>
+      </nav>
+      <div class="shots">
+        <img src="/assets/worldgen/deadbeef.webp" width="800" height="800" alt="A pixelated map of green land with dark blue lakes, lighter blue shallows along every shore and patches of gray stone.">
+      </div>
+      <p>This is the world you get from the seed <code>0xDEADBEEF</code>.</p>
+    </section>
+
+    <section id="how-it-works">
+      <h2>How it works</h2>
+      <dl>
+        <dt>Hash</dt>
+        <dd>The seed and a pair of coordinates go through a <a href="https://github.com/skeeto/hash-prospector">hash function</a> and out comes a number that looks random but is always the same.</dd>
+        <dt>Noise</dt>
+        <dd>Those numbers sit on a grid and everything between them is blended smoothly. That gives soft hills.</dd>
+        <dt>Layers</dt>
+        <dd>Five layers of noise are added up, each one finer and weaker than the last. The first makes continents and the last roughens the coast.</dd>
+        <dt>Water, grass and stone</dt>
+        <dd>All heights get sorted, and the lowest 37% become water. Because it's a share of the map and not a fixed height, no seed ends up as all ocean.</dd>
+        <dt>Cleanup</dt>
+        <dd>Stray tiles turn into whatever surrounds them most. Then a last pass makes sure deep water never touches grass and stone never touches water.</dd>
+      </dl>
+      <p>The same seed gives the same world whether you build it with gcc or clang. Compilers like to merge a multiplication and an addition into one instruction that rounds differently, so the Makefile turns that off.</p>
+    </section>
+
+    <section id="tuning">
+      <h2>Tuning</h2>
+      <p>Press <code>m</code> in the viewer to open the menu. <code>j</code> and <code>k</code> pick a setting, <code>h</code> and <code>l</code> change it, and the world is generated again on every change. <code>g</code> moves on to the next seed. The mouse does nothing.</p>
+      <p>Here's the same seed with the sea level raised from 37% to 57%:</p>
+      <div class="shots">
+        <img src="/assets/worldgen/menu.webp" width="800" height="800" alt="The same map with much of its land under water. A menu in the corner lists eight settings, with sea level selected and set to 57.">
+      </div>
+    </section>
+
+    <section id="text">
+      <h2>Worlds as text</h2>
+      <p>There's also <code>dump</code>, a tool that prints a world to the terminal, one character per tile. This cuts out a small piece of the map above:</p>
+      <pre><code>make tools
+build/release/dump 0xDEADBEEF |
+  sed -n 35,44p | cut -c209-238</code></pre>
+      <pre role="img" aria-label="Ten lines of characters: stone on the left, then grass, then shallow water, then deep water on the right."><code>........................------
+^......................-----~~
+^^...................-----~~~~
+^^^.................-----~~~~~
+^^^................-----~~~~~~
+^^^...............------~~~~~~
+^^^..............-------~~~~~~
+^^^.............--------~~~~~~
+^^^............----------~~~~~
+^^^^..........-----------~~~~~</code></pre>
+      <p><code>^</code> is stone, <code>.</code> is grass, <code>-</code> is water and <code>~</code> is deep water.</p>
+    </section>
+
+    <section id="run-it">
+      <h2>Run it</h2>
+      <p>On Arch Linux:</p>
+      <pre><code>sudo pacman -S sdl3 base-devel git
+git clone https://github.com/braniik/worldgen.git
+cd worldgen
+make run ARGS=0xDEADBEEF</code></pre>
+      <p>Leave out <code>ARGS</code> for a random seed. Only the viewer needs SDL3. The library and <code>dump</code> need nothing but a C compiler and make.</p>
+      <p>To use the generator in your own program, <code>make lib</code> builds it as a static library, and the <a href="https://github.com/braniik/worldgen#using-the-library">README</a> has an example.</p>
+    </section>
+
+    <section id="status">
+      <h2>Status</h2>
+      <p>Still being built. Maps are always 256 by 256 tiles, and separate maps don't line up at the edges. Better terrain, biomes, trees and rivers are on the <a href="https://github.com/braniik/worldgen#roadmap">roadmap</a>.</p>
+      <p>A change to the generator can turn the same seed into a different world, so if you depend on it, stick to one commit. It's MIT-licensed.</p>
+    </section>
+
+    <section id="see-also">
+      <h2>See also</h2>
+      <ul>
+        <li><a href="/projects/">All projects</a></li>
+        <li><a href="/projects/tfm.html">tfm</a></li>
+        <li><a href="/about.html">About me</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="/privacy.html">Privacy</a>
+    <a href="https://github.com/braniik/braniik.github.io">Source of this site</a>
+  </footer>
+</body>
+</html>
